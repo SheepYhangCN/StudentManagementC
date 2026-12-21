@@ -18,13 +18,16 @@
     <ClCompile Include="libs\sqlite\sqlite3.c">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="StudentManagement.cpp">
+    <ClCompile Include="StudentManagement.c">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="Admin.cpp">
+    <ClCompile Include="Admin.c">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="Teacher.cpp">
+    <ClCompile Include="Students.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Teacher.c">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -36,6 +39,9 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="StudentManagement.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Students.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Teacher.h">

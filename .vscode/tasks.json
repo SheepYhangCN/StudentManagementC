@@ -4,7 +4,7 @@
         {
             "label": "MSVC Build",
             "type": "shell",
-            "command": "\"E:\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\Build\\vcvarsall.bat\" x64 && cl.exe /EHsc /std:c++20 /Fe:${workspaceFolder}\\x64\\Debug\\StudentManagement.exe /Fo:${workspaceFolder}\\x64\\Debug\\ ${workspaceFolder}\\StudentManagement.cpp ${workspaceFolder}\\Admin.cpp ${workspaceFolder}\\Teacher.cpp ${workspaceFolder}\\Students.cpp ${workspaceFolder}\\libs\\sqlite\\sqlite3.c /I ${workspaceFolder} /link /SUBSYSTEM:CONSOLE",
+            "command": "\"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\Build\\vcvarsall.bat\" x64 && cl.exe /nologo /std:c17 /Fe:${workspaceFolder}\\x64\\Debug\\StudentManagement.exe /Fo:${workspaceFolder}\\x64\\Debug\\ ${workspaceFolder}\\StudentManagement.c ${workspaceFolder}\\Admin.c ${workspaceFolder}\\Teacher.c ${workspaceFolder}\\Students.c ${workspaceFolder}\\libs\\sqlite\\sqlite3.c /I ${workspaceFolder} /link /SUBSYSTEM:CONSOLE",
             "windows": {
                 "options": {
                     "shell": {

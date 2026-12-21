@@ -1,34 +1,35 @@
 #pragma once
 
-#include <string>
-#include "libs/sqlite/sqlite3.h"
+#include <stdbool.h>
 
-namespace Students
+typedef struct StudentsModule StudentsModule;
+
+struct StudentsModule
 {
-	extern sqlite3* classes_db;
-	extern std::string check_result_output;
+	bool (*init_classes_db)(StudentsModule *self);
+	void (*close_classes_db)(StudentsModule *self);
 
-	void init_classes_db();
-	void close_classes_db();
+	void (*menu)(StudentsModule *self, bool is_admin);
+	void (*admin_menu)(StudentsModule *self);
+	void (*teacher_menu)(StudentsModule *self);
 
-	void menu(bool is_admin);
-	void admin_menu();
-	void teacher_menu();
+	void (*view_menu)(StudentsModule *self);
+	void (*view_by_class)(StudentsModule *self);
+	void (*view_studentid)(StudentsModule *self);
+	void (*view_all_classes)(StudentsModule *self);
+	void (*view_by_name_all_classes)(StudentsModule *self);
+	void (*edit_menu)(StudentsModule *self);
+	void (*edit_student_by_class)(StudentsModule *self);
+	void (*edit_student_studentid)(StudentsModule *self);
+	void (*delete_menu)(StudentsModule *self);
+	void (*delete_student_by_class)(StudentsModule *self);
+	void (*delete_student_studentid)(StudentsModule *self);
 
-	void view_menu();
-	void view_by_class();
-	void view_studentid();
-	void edit_menu();
-	void edit_student_by_class();
-	void edit_student_studentid();
-	void delete_menu();
-	void delete_student_by_class();
-	void delete_student_studentid();
+	void (*add_student)(StudentsModule *self);
+	void (*edit_student)(StudentsModule *self, const char *table, const char *student_id);
+	void (*delete_student)(StudentsModule *self, const char *table, const char *student_id);
+	void (*sort_class_by_total)(StudentsModule *self, const char *table);
+	void (*sort_all_by_total)(StudentsModule *self);
+};
 
-	void add_student();
-	void edit_student(std::string table, std::string student_id);
-	void delete_student(std::string table, std::string student_id);
-
-	int print_student(void* data, int argc, char** argv, char** col_name);
-	int collect_student(void* data, int argc, char** argv, char** col_name);
-}
+extern StudentsModule Students;
